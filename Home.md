@@ -38,5 +38,5 @@ IDE环境推荐使用VS Code+PlatformIO, PlatformIO是VSCode的扩展, 用于开
 * VS Code https://code.visualstudio.com/
 * PlatformIO https://platformio.org/
 
-IDE环境的安装和使用说明: [点击查看](env_setup_ide)
+IDE环境的安装和使用说明: [点击查看](https://github.com/IOsetting/HML_FwLib_STC12/wiki/IDE%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
 
