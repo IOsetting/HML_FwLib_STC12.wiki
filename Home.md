@@ -1,6 +1,4 @@
-# HML_FwLib_STC12 [ 中文 | [[EN|Home_en]]]
-
-# 使用说明
+# 使用说明 [ 中文 | [[EN|Home_en]]]
 
 本文仅针对Ubuntu环境用户. Windows和OSX用户请Google相应教程
 
