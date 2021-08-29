@@ -256,7 +256,7 @@ Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 Flash: [          ]   4.6% (used 2655 bytes from 57344 bytes)
 ```
 
-### 烧录
+## 烧录
 
 将USB2TTL连接好后, 点击底部状态栏的"右箭头"图标, 或者使用快捷键`Ctrl`+`Alt`+`U`, 就会开始烧录, 同样需要手动操作开发板开关. 烧录输出如下(这个是默认的19200波特率配置)
 ```
