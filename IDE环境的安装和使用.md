@@ -1,4 +1,5 @@
-IDE环境推荐使用VS Code+PlatformIO, PlatformIO是VSCode的扩展, 用于开发嵌入式设备.
+对于大多数用户, 推荐使用IDE环境. 这里介绍的是VS Code+PlatformIO.  
+PlatformIO是VSCode的扩展, 用于开发嵌入式设备. 使用PlatformIO就不需要自己安装工具链了, PlatformIO在你安装对应的环境时会自动安装对应的工具链(在你的用户目录下).
 
 * VS Code https://code.visualstudio.com/
 * PlatformIO https://platformio.org/
@@ -10,22 +11,29 @@ IDE环境推荐使用VS Code+PlatformIO, PlatformIO是VSCode的扩展, 用于开
 sudo apt install ./code_1.59.0-1628120042_amd64.deb
 ```
 
-# 熟悉快捷键
+## 熟悉VS Code界面及使用
 
-## 安装Idea键位插件
+如果未使用过VS Code, 需要先熟悉下使用方法
+* 官方网站有一些视频教程: https://code.visualstudio.com/learn
+* 官方文档 https://code.visualstudio.com/docs
 
-IntelliJ IDEA Keybindings: https://marketplace.visualstudio.com/items?itemName=k--kato.intellij-idea-keybindings  
-安装完
+
+## [可选]修改快捷键
+
+点击左下角的设置, 点击键盘快捷键, 在界面中设置
+* 前进 Go Back: 默认 `Ctrl`+`Alt`+`-`, 修改为`Alt`+`,`
+* 后退 Go Forward: 默认为 `Ctrl`+`Alt`+`+`, 修改为`Alt`+`.`
+
+## [可选]安装Idea键位插件
+
+对于熟悉IntelliJ IDEA的用户, 可以选择安装Idea的键位插件: https://marketplace.visualstudio.com/items?itemName=k--kato.intellij-idea-keybindings  
+
+安装后对快捷键产生的变化包含
 * 可以使用IDEA风格的`Ctrl`+`W`选择键
 * 关闭标签页是`Ctrl`+`F4`
 * 使用`Alt`+`o`在C语言中切换源文件与头文件
 * 开关下方的消息栏`Ctrl`+`j`
 
-## 修改快捷键
-
-点击左下角的设置, 点击键盘快捷键, 在界面中设置
-* 前进 Go Back: 默认 `Ctrl`+`Alt`+`-`, 修改为`Alt`+`,`
-* 后退 Go Forward: 默认为 `Ctrl`+`Alt`+`+`, 修改为`Alt`+`.`
 
 # 安装PlatformIO
 
@@ -36,11 +44,14 @@ IntelliJ IDEA Keybindings: https://marketplace.visualstudio.com/items?itemName=k
    * 这时候左侧会出现PIO自己的菜单, 里面点Platforms
    * 会列出Installed, Embedded, Desktop, Frameworkds等
 
+## 熟悉PlatformIO的界面和使用
+
+查看官方文档: https://docs.platformio.org/en/latest/
 
 # 配置MCS51/STC51环境
 
 在PIO Home里点击Platforms, 点击Embedded会列出可用的类型, 里面选择Intel MCS51, 点击Install, 这个下面会有STC系列的芯片
-安装完之后会弹出提示, 实际的安装路径是 ~/.platformio/packages/ 下的toolchain-sdcc和tool-stcgal
+安装完之后会弹出提示, 实际的安装路径是 \~/.platformio/packages/ 下的toolchain-sdcc和tool-stcgal
 ```
 Platform Manager: Installing intel_mcs51
 Platform Manager: intel_mcs51 @ 1.2.3 has been installed!
@@ -153,7 +164,6 @@ The rest of the packages will be installed later depending on your build environ
   "vendor": "STC"
 }
 ```
-
 其它型号可以参考STC12系列用户手册上的数据自行编写
 
 
@@ -174,7 +184,7 @@ The rest of the packages will be installed later depending on your build environ
 |
 |--include 这里放置项目的头文件
 |
-|--lib 这里放置其它lib, 默认情况下,lib的c文件和h文件必须在根目录或src目录下才会自动被扫描并包含和编译
+|--lib 这里放置其它lib, 默认情况下,lib的c文件和h文件必须在根目录或src和include目录下才会自动被扫描并包含和编译
 |  |
 |  |--Bar
 |  |  |--docs
@@ -222,6 +232,36 @@ upload_speed = 115200
 upload_flags =
     -b$UPLOAD_SPEED
 ```
+PlatformIO支持同时存在多套环境参数, 用不同的[env:name]作区分, 同时可以指定一个默认的环境
+
+例如
+```
+[platformio]
+default_envs = stc12c5a52s2
+
+[env:stc12c5a56s2]
+platform = intel_mcs51
+board = stc12c5a56s2
+build_flags =
+    -D__CONF_FRE_CLKIN=11059200
+    -D__CONF_MCU_MODEL=MCU_MODEL_STC12C5A56S2
+upload_speed = 115200
+upload_flags =
+    -b$UPLOAD_SPEED
+
+[env:stc12c5a52s2]
+platform = intel_mcs51
+board = stc12c5a52s2
+build_flags =
+    -D__CONF_FRE_CLKIN=11059200
+    -D__CONF_MCU_MODEL=MCU_MODEL_STC12C5A52S2
+upload_speed = 115200
+upload_flags =
+    -b$UPLOAD_SPEED
+upload_port = /dev/ttyUSB1
+```
+设置完default_envs后, 快捷键编译和烧录都会使用这里指定的环境参数
+
 
 ## 编译
 
