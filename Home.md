@@ -21,7 +21,7 @@
 
 ### 命令行环境
 
-如果仅为测试此封装库, 您只需要安装最小环境, 此环境包含SDCC和stcgal, 前者用于编译连接, 后者用于烧录, 如果您希望使用VSCode和PlatformIO, 可以忽略本接, 直接阅读下一节**IDE环境**
+如果仅为测试此封装库, 您只需要安装最小环境, 此环境包含SDCC和stcgal, 前者用于编译连接, 后者用于烧录, 如果您希望使用VSCode和PlatformIO, 可以忽略本节, 直接阅读下一节**IDE环境**
 
 * 编译工具 SDCC http://sdcc.sourceforge.net/
 * 烧录工具 stcgal https://github.com/grigorig/stcgal
